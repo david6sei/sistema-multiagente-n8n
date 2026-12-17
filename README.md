@@ -6,13 +6,13 @@ Es un proyecto personal, en uso diario desde hace más de un año.
 
 | | |
 |---|---|
-| Nodos del flujo central | 94 |
+| Nodos del flujo central | 114 |
 | Especialistas | 9 |
 | Herramientas | 22 |
-| Suite de regresión | 22 de 22 casos |
-| Costo de operación | alrededor de US$8 por mes |
+| Evaluación de regresión | 38 de 40 casos (corrida del 15/12/2026) |
+| Costo de 30 días | US$8,13 en total · US$1,12 sin la evaluación ni los controles |
 
-Datos medidos en agosto de 2026.
+Datos medidos el 16/12/2026. El costo es el del flujo central en los últimos 30 días. El total incluye las corridas de la evaluación y los controles automáticos, que pasan por el mismo flujo y son la mayor parte del gasto. La cifra menor es solo la de mis propios pedidos.
 
 > Este repositorio es un caso de estudio. No incluye el código, los prompts, los identificadores ni las credenciales del sistema. Los prompts quedan afuera a propósito: contienen las reglas contra inyección de instrucciones, y publicarlos sería entregar el manual para evadirlas.
 
@@ -93,7 +93,7 @@ Las acciones con efecto real, como activar un flujo o encender algo en la casa, 
 
 El crítico no corre siempre. Se activa cuando la respuesta propone una acción, cuando es larga o cuando ya hubo un reintento.
 
-Saltearlo casi no ahorra dinero, porque el crítico usa cerca del 8 % de los tokens. Lo que baja es la espera: la latencia mediana pasó de 16,6 a 8,6 segundos.
+Saltearlo casi no ahorra dinero, porque el crítico usa cerca del 8 % de los tokens. Lo que baja es la espera: cuando se hizo el cambio, en agosto de 2026, la latencia mediana pasó de 16,6 a 8,6 segundos.
 
 El crítico evalúa dos cosas por separado. Un puntaje mide la forma. Otro mide si la respuesta resuelve el pedido, y si no lo resuelve no dispara un reintento, sino que pide revisión humana y bloquea el guardado en memoria. Reintentar no corrige un error de fondo.
 
@@ -116,17 +116,20 @@ De ahí salieron tres reglas de trabajo:
 
 ## Números de 30 días
 
-Medidos en agosto de 2026:
+Del flujo central, medidos el 16/12/2026 sobre la telemetría del 16/11 al 16/12:
 
-| | |
-|---|---|
-| Ejecuciones totales | 812 |
-| Ejecuciones de uso real | 111 |
-| Costo | US$8,34 |
-| Latencia mediana | 13,3 s |
-| Latencia percentil 90 | 28,9 s |
+| | Ejecuciones | Costo |
+|---|---|---|
+| Evaluación de regresión | 467 | US$6,53 |
+| Controles automáticos (auditor y revisión semanal) | 30 | US$0,48 |
+| Pedidos propios | 83 | US$1,12 |
+| **Total** | **580** | **US$8,13** |
 
-El resto de las ejecuciones son sondas de control y flujos satélite. Con unos 4 pedidos reales por día, el volumen es la principal limitación del proyecto: cualquier métrica basada en tasas es ruido, y cualquier mejora que necesite juntar ejemplos tarda meses.
+De los 83 pedidos propios, 59 son consultas hechas desde la terminal de desarrollo, 5 llegaron por Telegram y 19 por otras entradas HTTP.
+
+La duración mediana de las 580 ejecuciones fue de 14,1 segundos, y el percentil 90, de 26,4 segundos.
+
+Cuatro de cada cinco ejecuciones son de la evaluación, no de uso. Con unos 3 pedidos propios por día, el volumen es la principal limitación del proyecto: cualquier métrica basada en tasas es ruido, y cualquier mejora que necesite juntar ejemplos tarda meses.
 
 ## Tecnologías
 
